@@ -1,0 +1,11 @@
+work/
+out/
+shots/
+vo/
+__pycache__/
+*.pyc
+.venv/
+*.webm
+*.mp3
+raw/
+secrets/

@@ -1,0 +1,6 @@
+{"source":"AWS Price List API (AmazonBedrock, AmazonBedrockFoundationModels), us-east-1 on-demand, fetched 2026-11-10",
+ "usd_per_1k_tokens":{
+  "amazon.nova-pro-v1:0":[0.0008,0.0032],
+  "amazon.nova-micro-v1:0":[0.000035,0.00014],
+  "mistral.ministral-3-8b-instruct":[0.00015,0.00015],
+  "us.anthropic.claude-haiku-4-5-20251001-v1:0":[0.0011,0.0055]}}

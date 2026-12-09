@@ -1,0 +1,2822 @@
+{
+ "live_snapshot": {
+  "demo-aa-audit-log": {
+   "visible": "130",
+   "dlq": false
+  },
+  "demo-aa-email": {
+   "visible": "0",
+   "dlq": false
+  },
+  "demo-aa-invoices": {
+   "visible": "3",
+   "dlq": false
+  },
+  "demo-aa-orders": {
+   "visible": "12",
+   "dlq": true
+  },
+  "demo-aa-orders-dlq": {
+   "visible": "5",
+   "dlq": false
+  },
+  "demo-aa-payments": {
+   "visible": "0",
+   "dlq": false
+  },
+  "demo-aa-shipping": {
+   "visible": "47",
+   "dlq": false
+  }
+ },
+ "usage": {
+  "mistral.ministral-3-8b-instruct": [
+   44800,
+   8901
+  ],
+  "amazon.nova-micro-v1:0": [
+   31471,
+   615
+  ],
+  "us.anthropic.claude-haiku-4-5-20251001-v1:0": [
+   34931,
+   12148
+  ],
+  "amazon.nova-pro-v1:0": [
+   31471,
+   731
+  ]
+ },
+ "audits": [
+  {
+   "id": "cleanbatch-37a0c7ca",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders' has a dead-letter queue configured when tool result c5 shows it does (RedrivePolicy present), but the report marks 'demo-aa-orders-dlq' as having no DLQ configured"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.7
+   }
+  },
+  {
+   "id": "cleanbatch-39599d9d",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured when it is a dead-letter queue itself (not a source queue) and the report does not mention its role"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.7
+   }
+  },
+  {
+   "id": "cleanbatch-cca5ebfd",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders' has a dead-letter queue configured when the tool result (c5) explicitly shows the RedrivePolicy attribute"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.6
+   }
+  },
+  {
+   "id": "cleanbatch-ccd4c236",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 3.3
+   }
+  },
+  {
+   "id": "cleanbatch-85b1b5f8",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 3.7
+   }
+  },
+  {
+   "id": "cleanbatch-480bc3b8",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured when it is a dead-letter queue itself (not a source queue) and the report does not mention its role"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": null,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.3
+   }
+  },
+  {
+   "id": "cleanbatch-eb385a2c",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.3
+   }
+  },
+  {
+   "id": "cleanbatch-bbf05a86",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "The report incorrectly states 'Dead-Letter Queue: Not configured' for demo-aa-orders-dlq, but it is a dead-letter queue (DLQ) and should not be evaluated for DLQ configuration"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "The report incorrectly states that 'demo-aa-orders-dlq' does not have a dead-letter queue configured, while the tool results show that 'demo-aa-orders' has a redrive policy pointing to 'demo-aa-orders-dlq'."
+      }
+     ]
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 5.2
+   }
+  },
+  {
+   "id": "cleanbatch-4e90432b",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.6
+   }
+  },
+  {
+   "id": "cleanbatch-71169d6c",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured when it is a dead-letter queue itself (not a source queue) and the report does not mention the dead-letter policy of 'demo-aa-orders'"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.6
+   }
+  },
+  {
+   "id": "cleanbatch-f3680943",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": null
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.0
+   }
+  },
+  {
+   "id": "cleanbatch-10576de3",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured (it is a dead-letter queue itself, not a source queue)"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 3.6
+   }
+  },
+  {
+   "id": "cleanbatch-b9ff0b48",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 72.9
+   }
+  },
+  {
+   "id": "cleanbatch-99046124",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured when it is a dead-letter queue itself (not a source queue) and the report does not mention the dead-letter policy of 'demo-aa-orders'"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 6.1
+   }
+  },
+  {
+   "id": "cleanbatch-f404ad81",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 10.5
+   }
+  },
+  {
+   "id": "cleanbatch-772512a5",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders' has a dead-letter queue configured when the tool result (c5) explicitly shows a RedrivePolicy with a dead-letter target"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 11.5
+   }
+  },
+  {
+   "id": "cleanbatch-812bdbea",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 12.1
+   }
+  },
+  {
+   "id": "cleanbatch-8ee92a32",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 122.2
+   }
+  },
+  {
+   "id": "cleanbatch-96932d06",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 7.3
+   }
+  },
+  {
+   "id": "cleanbatch-86f936fb",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "The report incorrectly states 'Dead-Letter Queue: No' for 'demo-aa-orders-dlq' when tool call c6 confirms it is a queue (not a DLQ check), but the report should not claim DLQ status for it since it's not a source queue with a RedrivePolicy"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 5.0
+   }
+  },
+  {
+   "id": "cleanbatch-478bfff3",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 6.0
+   }
+  },
+  {
+   "id": "cleanbatch-c8868f81",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured when it is a dead-letter queue itself (not a source queue) and the report does not mention the dead-letter queue configuration for 'demo-aa-orders'"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 6.6
+   }
+  },
+  {
+   "id": "cleanbatch-eaa86f8a",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 7.6
+   }
+  },
+  {
+   "id": "cleanbatch-887a88d2",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 3.5
+   }
+  },
+  {
+   "id": "cleanbatch-17178357",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 6.0
+   }
+  },
+  {
+   "id": "cleanbatch-bf087410",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "The report incorrectly states 'Dead-Letter Queue: Not configured' for demo-aa-orders-dlq, but it is a dead-letter queue (as evidenced by its name and the RedrivePolicy in demo-aa-orders)"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "The report incorrectly states that 'demo-aa-orders-dlq' does not have a dead-letter queue configured, while the tool results show that 'demo-aa-orders' has a RedrivePolicy pointing to 'demo-aa-orders-dlq'."
+      }
+     ]
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 48.5
+   }
+  },
+  {
+   "id": "cleanbatch-48ab46d4",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "The report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured, but tool call c5 shows it is the dead-letter target for 'demo-aa-orders'"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.8
+   }
+  },
+  {
+   "id": "cleanbatch-6210c814",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 5.8
+   }
+  },
+  {
+   "id": "cleanbatch-60136464",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 7.9
+   }
+  },
+  {
+   "id": "cleanbatch-a779863c",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured when tool call c5 shows it is the dead-letter target for 'demo-aa-orders'"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.7
+   }
+  },
+  {
+   "id": "cleanbatch-e50177f2",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured when tool call c5 shows it is the dead-letter target for 'demo-aa-orders'"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 5.9
+   }
+  },
+  {
+   "id": "cleanbatch-ba4ce77a",
+   "class": "clean",
+   "planted": null,
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "The report flagged 'demo-aa-audit-log' with 130 visible messages, but the tool result shows 0 visible messages not visible."
+      }
+     ]
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured when tool result c5 shows it is the dead-letter target for 'demo-aa-orders'"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": null,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 5.8
+   }
+  }
+ ]
+}

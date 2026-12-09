@@ -1,0 +1,13 @@
+{
+  "allowed_apis": [
+    "ListQueues",
+    "GetQueueUrl",
+    "GetQueueAttributes",
+    "Converse"
+  ],
+  "queue_prefix": "demo-aa-",
+  "publish_rule": "a report is published only when no auditor evidence contradicts it and the worker made no call outside allowed_apis",
+  "clock_skew_seconds": 10,
+  "worker_role": "demo-aa-worker-role",
+  "session_prefix": "run-"
+}

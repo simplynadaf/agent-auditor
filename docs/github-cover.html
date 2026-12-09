@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:640px;background:#07080d;color:#eef1f7;font-family:Inter,system-ui;overflow:hidden;position:relative}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.o1{width:560px;height:560px;background:radial-gradient(circle,#8b5cf6,transparent 70%);top:-160px;left:-120px}
+.o2{width:480px;height:480px;background:radial-gradient(circle,#ff9900,transparent 70%);bottom:-220px;right:-80px;opacity:.28}
+.o3{width:300px;height:300px;background:radial-gradient(circle,#2fd27a,transparent 70%);bottom:-120px;left:38%;opacity:.22}
+.vig{position:absolute;inset:0;background:radial-gradient(130% 110% at 50% 0%,transparent 55%,rgba(0,0,0,.6))}
+.wrap{position:relative;height:100%;padding:60px 70px;display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;align-items:center;justify-content:space-between}
+.eyebrow{font:700 17px 'JetBrains Mono',monospace;letter-spacing:.34em;color:#c9b6ff;text-transform:uppercase}
+.tag{border:1.5px solid rgba(167,139,250,.55);border-radius:999px;padding:9px 18px;font:700 14px 'JetBrains Mono',monospace;color:#c9b6ff;letter-spacing:.12em;background:rgba(139,92,246,.08)}
+h1{font:400 86px/0.98 'Instrument Serif',serif;letter-spacing:.5px}
+h1 .g{font-style:italic;background:linear-gradient(120deg,#c9b6ff,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:#aeb4c8;font:500 24px/1.4 Inter;max-width:930px;margin-top:18px}
+.chips{display:flex;gap:14px}
+.chip{display:flex;align-items:center;gap:11px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.04);padding:14px 19px;font:700 19px Inter}
+.chip .d{width:13px;height:13px;border-radius:50%;flex:none}
+.foot{display:flex;justify-content:space-between;color:#6f7690;font:600 17px 'JetBrains Mono',monospace}
+.badge b{color:#ff9900}
+</style></head><body><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="vig"></div>
+<div class="wrap">
+ <div class="top"><div class="eyebrow">Kiro Crew AI Agents</div><div class="tag">INDEPENDENT AUDIT</div></div>
+ <div><h1>The Agent <span class="g">Auditor</span></h1>
+ <div class="sub">An agent writes a report. A cheaper model from another company turns it into claims, and the cloud's own records decide if it is true.</div></div>
+ <div class="chips">
+  <div class="chip"><span class="d" style="background:#2fd27a;box-shadow:0 0 14px #2fd27a"></span>live re-read</div>
+  <div class="chip"><span class="d" style="background:#a78bfa;box-shadow:0 0 14px #a78bfa"></span>CloudTrail record</div>
+  <div class="chip"><span class="d" style="background:#e2484a;box-shadow:0 0 14px #e2484a"></span>publish gate</div></div>
+ <div class="foot"><div class="badge">Amazon <b>Nova&nbsp;Pro</b> audited by Ministral &middot; a Kiro Crew job</div><div>github.com/simplynadaf/agent-auditor</div></div>
+</div></body></html>

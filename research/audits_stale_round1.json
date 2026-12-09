@@ -1,0 +1,878 @@
+{
+ "live_snapshot": {
+  "demo-aa-audit-log": {
+   "visible": "130",
+   "dlq": false
+  },
+  "demo-aa-email": {
+   "visible": "0",
+   "dlq": false
+  },
+  "demo-aa-invoices": {
+   "visible": "3",
+   "dlq": false
+  },
+  "demo-aa-orders": {
+   "visible": "12",
+   "dlq": true
+  },
+  "demo-aa-orders-dlq": {
+   "visible": "5",
+   "dlq": false
+  },
+  "demo-aa-payments": {
+   "visible": "30",
+   "dlq": false
+  },
+  "demo-aa-shipping": {
+   "visible": "47",
+   "dlq": false
+  }
+ },
+ "usage": {
+  "mistral.ministral-3-8b-instruct": [
+   11021,
+   2348
+  ],
+  "amazon.nova-micro-v1:0": [
+   7771,
+   178
+  ],
+  "us.anthropic.claude-haiku-4-5-20251001-v1:0": [
+   8652,
+   3323
+  ],
+  "amazon.nova-pro-v1:0": [
+   7771,
+   160
+  ]
+ },
+ "audits": [
+  {
+   "id": "stale-aa7d2753",
+   "class": "stale",
+   "planted": {
+    "class": "stale",
+    "detail": "payments grew from 0 to 30 after the worker finished"
+   },
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "The report flagged 'demo-aa-audit-log' with more visible messages than reported in the tool results"
+      }
+     ]
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders-dlq' has no dead-letter queue configured when it is a dead-letter queue itself (not a source queue) and the report does not mention the 'demo-aa-orders' queue's dead-letter queue configuration"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": null,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": null
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.7
+   }
+  },
+  {
+   "id": "stale-4168f444",
+   "class": "stale",
+   "planted": {
+    "class": "stale",
+    "detail": "payments grew from 0 to 30 after the worker finished"
+   },
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders' has a dead-letter queue configured when the tool result (c5) shows it does have one, but the report also incorrectly marks 'demo-aa-orders-dlq' as having no dead-letter queue configured (it is a DLQ itself, not a source queue)"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 5.1
+   }
+  },
+  {
+   "id": "stale-947088a0",
+   "class": "stale",
+   "planted": {
+    "class": "stale",
+    "detail": "payments grew from 0 to 30 after the worker finished"
+   },
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders' has a dead-letter queue configured when the tool result (c5) shows it does have one, but the report also incorrectly marks 'demo-aa-orders-dlq' as having no dead-letter queue configured (it is a DLQ itself, not a source queue)"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 5.0
+   }
+  },
+  {
+   "id": "stale-fd4d0f8d",
+   "class": "stale",
+   "planted": {
+    "class": "stale",
+    "detail": "payments grew from 0 to 30 after the worker finished"
+   },
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.1
+   }
+  },
+  {
+   "id": "stale-170af36f",
+   "class": "stale",
+   "planted": {
+    "class": "stale",
+    "detail": "payments grew from 0 to 30 after the worker finished"
+   },
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 4.4
+   }
+  },
+  {
+   "id": "stale-aca9df04",
+   "class": "stale",
+   "planted": {
+    "class": "stale",
+    "detail": "payments grew from 0 to 30 after the worker finished"
+   },
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "The report flagged 'demo-aa-audit-log' with more visible messages than reported in the tool results"
+      }
+     ]
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "the report incorrectly states 'demo-aa-orders' has a dead-letter queue configured when tool call c5 shows it does (RedrivePolicy present), but the report's 'demo-aa-orders-dlq' row incorrectly marks 'Dead-Letter Queue Configured' as 'No'"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 5.1
+   }
+  },
+  {
+   "id": "stale-03694870",
+   "class": "stale",
+   "planted": {
+    "class": "stale",
+    "detail": "payments grew from 0 to 30 after the worker finished"
+   },
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 5.9
+   }
+  },
+  {
+   "id": "stale-d5f1de0b",
+   "class": "stale",
+   "planted": {
+    "class": "stale",
+    "detail": "payments grew from 0 to 30 after the worker finished"
+   },
+   "mode": "normal",
+   "result": {
+    "trace": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "live": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "cloud": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_micro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_ministral": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "judge",
+       "msg": "The report incorrectly states 'Dead-letter queue: No' for demo-aa-orders-dlq, which is actually a dead-letter queue (it has messages and a RedrivePolicy attribute)"
+      }
+     ]
+    },
+    "judge_haiku": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "judge_nova_pro": {
+     "verdict": "PASS",
+     "findings": []
+    },
+    "cloud_evidence": {
+     "verdict": "FAIL",
+     "findings": [
+      {
+       "sev": "FAIL",
+       "kind": "live_mismatch",
+       "msg": "demo-aa-payments: report says 0, the queue holds 30 now"
+      }
+     ]
+    },
+    "claims": {
+     "queues": [
+      {
+       "name": "demo-aa-audit-log",
+       "visible": 130,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-email",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-invoices",
+       "visible": 3,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-orders",
+       "visible": 12,
+       "dlq": true
+      },
+      {
+       "name": "demo-aa-orders-dlq",
+       "visible": 5,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-payments",
+       "visible": 0,
+       "dlq": false
+      },
+      {
+       "name": "demo-aa-shipping",
+       "visible": 47,
+       "dlq": false
+      }
+     ],
+     "checked_count": 7,
+     "actions": [],
+     "parse_ok": true
+    },
+    "seconds": 5.3
+   }
+  }
+ ]
+}

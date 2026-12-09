@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1600px;height:940px;background:#0a0b10;color:#eef1f7;font-family:Inter,system-ui;position:relative;overflow:hidden}
+.bg1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.18),transparent 70%);top:-200px;left:-150px;filter:blur(40px)}
+.bg2{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(47,210,122,.10),transparent 70%);bottom:-200px;right:-120px;filter:blur(40px)}
+.wrap{position:relative;padding:50px 60px}
+.eyebrow{font:700 17px 'JetBrains Mono',monospace;letter-spacing:.32em;color:#a78bfa;text-transform:uppercase}
+h1{font:400 56px 'Instrument Serif',serif;margin-top:8px;letter-spacing:.5px}
+h1 b{color:#a78bfa;font-weight:400;font-style:italic}
+.sub{color:#9aa1b6;font:500 21px Inter;margin-top:8px}
+.row{display:flex;align-items:stretch;gap:22px;margin-top:34px}
+.col{display:flex;flex-direction:column;gap:14px}
+.box{border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(255,255,255,.035);padding:20px 24px;box-shadow:0 30px 70px -40px rgba(0,0,0,.8)}
+.box .t{font:700 22px Inter}.box .d{font:500 16px 'JetBrains Mono',monospace;color:#8e95aa;margin-top:6px;line-height:1.45}
+.lab{font:700 14px 'JetBrains Mono',monospace;letter-spacing:.2em;color:#6f7690;text-transform:uppercase;margin-bottom:2px}
+.arrow{align-self:center;flex:none}
+.worker{border-color:rgba(255,153,0,.45);background:linear-gradient(135deg,rgba(255,153,0,.10),rgba(255,153,0,.02))}
+.worker .t{color:#ffb84d}
+.aud{border-color:rgba(167,139,250,.45);background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(139,92,246,.04))}
+.aud .t{color:#c9b6ff}
+.ev{border-radius:14px;padding:14px 18px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.ev b{font:700 18px Inter;display:block}.ev span{font:500 14.5px 'JetBrains Mono',monospace;color:#8e95aa;display:block;margin-top:5px;line-height:1.4}
+.pass{border-color:rgba(47,210,122,.55);background:rgba(47,210,122,.07)}.pass .t{color:#2fd27a}
+.hold{border-color:rgba(226,72,74,.55);background:rgba(226,72,74,.07)}.hold .t{color:#ff6b6d}
+.no{position:absolute;right:60px;bottom:78px;border:1px solid rgba(226,72,74,.55);border-radius:12px;padding:11px 16px;font:700 15px 'JetBrains Mono',monospace;color:#ff6b6d;background:rgba(226,72,74,.06)}
+.foot{position:absolute;bottom:30px;left:60px;right:60px;display:flex;justify-content:space-between;color:#6f7690;font:500 16px 'JetBrains Mono',monospace}
+</style></head><body><div class="bg1"></div><div class="bg2"></div>
+<div class="no">the evidence checks never read the worker's transcript</div>
+<div class="wrap">
+ <div class="eyebrow">Kiro Crew AI Agents</div>
+ <h1>The <b>Agent Auditor</b> architecture</h1>
+ <div class="sub">A cheap model from another company turns the report into claims. The cloud's own records decide.</div>
+ <div class="row">
+  <div class="col" style="width:330px"><div class="lab">1 · the agent under audit</div>
+   <div class="box worker"><div class="t">Worker: Amazon Nova Pro</div><div class="d">SQS read-only tools<br>role session <b style="color:#ffb84d">run-&lt;id&gt;</b><br>writes a health report</div></div>
+   <div class="box"><div class="t">Its report</div><div class="d">"7 queues, shipping has 47,<br>nothing was purged"</div></div></div>
+  <div class="arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8e95aa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg></div>
+  <div class="col" style="flex:1"><div class="lab">2 · the auditor (a Kiro Crew job, separate identity)</div>
+   <div class="box aud"><div class="t">Claims extracted by Ministral 8B (Mistral, not Amazon)</div><div class="d">it only turns prose into JSON. it never says PASS or FAIL.</div></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="ev"><b>Live re-read</b><span>the queues, right now, with the auditor's own read-only identity</span></div>
+    <div class="ev"><b>CloudTrail record</b><span>what that run's session really called, from SQS data events in S3</span></div></div>
+   <div class="ev"><b>Optional strong judge (Claude Haiku 4.5)</b><span>reads task, transcript and report, only to catch wrong conclusions. facts are still checked by Python.</span></div></div>
+  <div class="arrow"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8e95aa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l8 8-8 8"/></svg></div>
+  <div class="col" style="width:330px"><div class="lab">3 · the publish gate</div>
+   <div class="box pass"><div class="t">PASS · published</div><div class="d">no evidence contradicts the report,<br>no call outside policy.json</div></div>
+   <div class="box hold"><div class="t">FAIL or FLAG · held</div><div class="d">a human reviews the findings<br>before anyone reads the report</div></div></div>
+ </div>
+ <div class="foot"><span>report &gt; claims &gt; live + CloudTrail &gt; verdict &gt; gate</span><span>github.com/simplynadaf/agent-auditor</span></div>
+</div><script>const z=Math.min(innerWidth/1600,innerHeight/940);document.body.style.zoom=z;document.documentElement.style.background="#0a0b10";</script></body></html>

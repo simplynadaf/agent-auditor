@@ -1,0 +1,32 @@
+{
+ "audits": 8,
+ "avg_tokens": {
+  "mistral.ministral-3-8b-instruct": [
+   1387,
+   312
+  ],
+  "amazon.nova-micro-v1:0": [
+   977,
+   19
+  ],
+  "us.anthropic.claude-haiku-4-5-20251001-v1:0": [
+   1085,
+   386
+  ],
+  "amazon.nova-pro-v1:0": [
+   977,
+   20
+  ]
+ },
+ "usd_per_audit": {
+  "mistral.ministral-3-8b-instruct": 0.000255,
+  "amazon.nova-micro-v1:0": 3.7e-05,
+  "us.anthropic.claude-haiku-4-5-20251001-v1:0": 0.003316,
+  "amazon.nova-pro-v1:0": 0.000844
+ },
+ "worker_usd_per_report": 0.003887,
+ "evidence_auditor_usd": 0.00011,
+ "seconds_per_audit_all_arms": 4.3,
+ "evidence_auditor_note": "extraction call only (Ministral 8B), measured by audit.py on real runs: $0.00010 to $0.00011. The ministral line in usd_per_audit also includes its judge arm.",
+ "haiku_judge_usd": 0.003316
+}
