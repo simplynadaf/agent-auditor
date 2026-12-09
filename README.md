@@ -1,11 +1,5 @@
 <div align="center">
 
-[![Watch the demo: Agent Auditor on YouTube](docs/thumbnail.png)](https://youtu.be/p8EqibBONAE)
-
-</div>
-
-<div align="center">
-
 <img src="docs/github-cover.png" alt="The Agent Auditor: an agent writes a report, a cheaper model from another company turns it into claims, and the cloud's own records (a live re-read and CloudTrail) decide if it is true." width="100%" />
 
 # 🛡️ Agent Auditor: check an AI agent's report against the cloud's own records
@@ -31,6 +25,18 @@
 </table>
 
 [What It Does](#-what-it-does) · [See It Catch a Lie](#-see-it-catch-a-lie) · [Results](#-results) · [How It Works](#-how-it-works) · [Getting Started](#-getting-started) · [Cost](#-cost-and-time) · [Limits](#-honest-limits) · [FAQ](#-faq)
+
+</div>
+
+---
+
+## ▶️ Watch the Demo
+
+<div align="center">
+
+[![Agent Auditor demo on YouTube](docs/thumbnail.png)](https://youtu.be/p8EqibBONAE)
+
+**[Watch on YouTube: youtu.be/p8EqibBONAE](https://youtu.be/p8EqibBONAE)** (synthetic AI voiceover, disclosed)
 
 </div>
 
