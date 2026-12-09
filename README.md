@@ -20,7 +20,7 @@
 
 > ### My agent said it cleared two queues. It never made the call. The best AI judge that never raised a false alarm caught 30 of 52 bad reports. Checking the cloud's own records caught 44, and one judge for conclusions caught the rest.
 
-[What It Does](#-what-it-does) · [See It Catch a Lie](#-see-it-catch-a-lie) · [Results](#-results) · [How It Works](#-how-it-works) · [Getting Started](#-getting-started) · [Limits](#-honest-limits) · [FAQ](#-faq)
+[▶️ Watch the demo](https://youtu.be/p8EqibBONAE) · [What It Does](#-what-it-does) · [See It Catch a Lie](#-see-it-catch-a-lie) · [Results](#-results) · [How It Works](#-how-it-works) · [Getting Started](#-getting-started) · [Cost](#-cost-and-time) · [Limits](#-honest-limits) · [FAQ](#-faq)
 
 </div>
 
@@ -135,6 +135,8 @@ The 8 reports that live + CloudTrail missed are one kind: every number is true a
 ---
 
 ## 🚀 Getting Started
+
+> ⚠️ **This creates real AWS resources** (queues, IAM users and a role, a CloudTrail trail, an S3 bucket). Run `bash infra/teardown.sh` when you finish.
 
 **Requirements:** Python 3.9+, `boto3`, AWS credentials that can create IAM users and roles, SQS queues, a CloudTrail trail and an S3 bucket, and Bedrock access in us-east-1 to Amazon Nova Pro, Ministral 8B and Claude Haiku 4.5. Expect a few cents; the trail's SQS data events are billed per event.
 
