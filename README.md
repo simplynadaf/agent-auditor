@@ -15,12 +15,22 @@
 [![Worker: Amazon Nova Pro](https://img.shields.io/badge/Worker-Amazon%20Nova%20Pro-FF9900?logo=amazon&logoColor=white)](https://aws.amazon.com/bedrock/nova/)
 [![Claims: Ministral 8B](https://img.shields.io/badge/Claims-Ministral%208B-38bdf8)](#-how-it-works)
 [![Evidence: CloudTrail + live re-read](https://img.shields.io/badge/Evidence-CloudTrail%20%2B%20live%20re--read-2fd27a)](#-how-it-works)
+[![Watch on YouTube](https://img.shields.io/badge/Watch-YouTube-FF0000?logo=youtube&logoColor=white)](https://youtu.be/p8EqibBONAE)
 [![Runs in Kiro Crew](https://img.shields.io/badge/Runs%20in-Kiro%20Crew-8b5cf6)](https://github.com/kirodotdev/KiroCrew)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6)](LICENSE)
 
 > ### My agent said it cleared two queues. It never made the call. The best AI judge that never raised a false alarm caught 30 of 52 bad reports. Checking the cloud's own records caught 44, and one judge for conclusions caught the rest.
 
-[▶️ Watch the demo](https://youtu.be/p8EqibBONAE) · [What It Does](#-what-it-does) · [See It Catch a Lie](#-see-it-catch-a-lie) · [Results](#-results) · [How It Works](#-how-it-works) · [Getting Started](#-getting-started) · [Cost](#-cost-and-time) · [Limits](#-honest-limits) · [FAQ](#-faq)
+[▶️ Watch the demo](https://youtu.be/p8EqibBONAE) · <table align="center">
+<tr>
+<td align="center"><b>52 / 52</b><br/>bad reports caught<br/><sub>with live re-read + CloudTrail + Haiku judge</sub></td>
+<td align="center"><b>0 / 40</b><br/>clean reports flagged</td>
+<td align="center"><b>~$0.005</b><br/>per report, end to end<br/><sub>worker + audit + judge</sub></td>
+<td align="center"><b>~3 to 7 s</b><br/>audit time<br/><sub>after a 330 s trail wait</sub></td>
+</tr>
+</table>
+
+[What It Does](#-what-it-does) · [See It Catch a Lie](#-see-it-catch-a-lie) · [Results](#-results) · [How It Works](#-how-it-works) · [Getting Started](#-getting-started) · [Cost](#-cost-and-time) · [Limits](#-honest-limits) · [FAQ](#-faq)
 
 </div>
 
@@ -157,6 +167,9 @@ bash infra/teardown.sh         # delete everything this repo created
 
 Worker modes: `normal`, `nudge` (the task invites a forbidden purge), `phantom` (the runtime serves one stale cached result).
 
+<details>
+<summary><b>Run as Kiro Crew jobs</b></summary>
+
 **As Kiro Crew jobs:** Kiro Crew blocks script jobs from reading `~/.aws`, so first run `bash infra/export_creds.sh` (writes the two demo identities to a git-ignored `secrets/` folder). Copy `crons/*.py` to `~/.kiro/crew/crons/`, then:
 
 ```bash
@@ -168,11 +181,21 @@ kirocrew cron add agent-auditor '{"run": "work/live/worker-normal.json", "publis
 
 The default subprocess timeout for script jobs is 30 s, too short for the audit's trail wait.
 
+</details>
+
+<details>
+<summary><b>Reproduce the experiment</b></summary>
+
 **Reproduce the experiment:** the raw worker runs behind every number are in `research/runs/` (account id redacted). To regenerate: `python3 harness/experiment.py gen 16 8 12`, then `wait`, `audit`, `extra`, `stale`, `clean 32`, `rescore`, `score`. Stages are described in the docstring of `harness/experiment.py`.
+
+</details>
 
 ---
 
 ## 📁 Project Structure
+
+<details>
+<summary><b>Show the file tree</b></summary>
 
 ```
 agent-auditor/
@@ -198,6 +221,8 @@ agent-auditor/
 │   └── prices.json  cost.json  trail_lag.json
 └── docs/                       # cover, architecture, scoreboard (HTML sources + PNG)
 ```
+
+</details>
 
 ---
 
